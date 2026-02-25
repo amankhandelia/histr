@@ -1,0 +1,56 @@
+[project]
+name = "histr"
+version = "0.0.1"
+description = "One stop solution for text preprocessing on devanagari text"
+readme = "README.md"
+license = { text = "MIT License" }
+authors = [{ name = "Aman Khandelia", email = "opensourceaman@gmail.com" }]
+requires-python = ">3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[dependency-groups]
+dev = [
+    "pytest>=6.1.2",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+    "ty>=0.0.18",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+force-sort-within-sections = true
+split-on-trailing-comma = true
+
+[tool.ruff.lint]
+select = [
+  "E",  # pycodestyle errors
+  "W",  # pycodestyle warnings
+  "F",  # pyflakes
+  "I",  # isort (import order)
+  "N",  # pep8-naming
+  "UP", # pyupgrade
+]
+ignore = [
+  "E501", # line length handled by formatter
+]
+
+# add python path for pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "tests.py test_*.py *_tests.py"
+pythonpath = ["."]
